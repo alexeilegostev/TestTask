@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="request_etp_notice_wizard_view" model="ir.ui.view">
+        <field name="name">Request ETP Notice Wizard</field>
+        <field name="model">request.etp.notice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reset View Architecture">
+                <group>
+                    <field name="date_from" required="1"/>
+                </group>
+                <group>
+                    <field name="inn" required="1"/>
+                </group>
+                <footer>
+                    <button name="make_request" string="Request" type="object" class="btn-primary" data-hotkey="r"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_etp_notice_request" model="ir.actions.act_window">
+        <field name="name">Make ETP Notices request</field>
+        <field name="res_model">request.etp.notice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="request_etp_notice_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_etp_notice_request"
+        name="Make request"
+        parent="etp_notice_menu"
+        action="getting_etp_data.action_etp_notice_request"
+        sequence="1"/>
+
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_etp_notice,getting_etp_data.etp_notice,model_etp_notice,base.group_user,1,1,1,1
+access_notice_lot,getting_etp_data.notice_lot,model_notice_lot,base.group_user,1,1,1,1
+access_request_etp_notice_wizard,getting_etp_data.request_etp_notice_wizard,model_request_etp_notice_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+    <record id="etp_notice_list_view" model="ir.ui.view">
+        <field name="name">etp.notice.list.view</field>
+        <field name="model">etp.notice</field>
+        <field name="arch" type="xml">
+            <list string="ETP Notice list">
+                <field name="name" />
+                <field name="submission_date" />
+                <field name="inn" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="etp_notice_form_view" model="ir.ui.view">
+        <field name="name">etp.notice.form</field>
+        <field name="model">etp.notice</field>
+        <field name="arch" type="xml">
+            <form string="ETP Notice">
+                <group>
+                    <group>
+                        <field name="name" />
+                        <field name="submission_date" />
+                    </group>
+                    <group>
+                        <field name="inn" />
+                        <field name="state" />
+                    </group>
+                    <field name="lot_ids" string="Related lot's">
+                        <list>
+        <!--                BASIC FIELDS      -->
+                            <field name="number"/>
+                            <field name="name"/>
+                            <field name="state"/>
+
+        <!--                DRAFT STATE VISIBLE FIELDS      -->
+
+        <!--                FINISHED STATE VISIBLE FIELDS      -->
+
+        <!--                FAILED STATE VISIBLE FIELDS      -->
+                            <field name="failed_reason"/>
+                            <field name="participant_information"/>
+
+        <!--                DONE STATE VISIBLE FIELDS      -->
+                            <field name="winner_1"/>
+                            <field name="winner_2"/>
+                            <field name="protocols"/>
+
+        <!--                CANCELED STATE VISIBLE FIELDS      -->
+                            <field name="attachment_ids" widget="many2many_tags" options="{'not_delete': True}" />
+                            <field name="documents_test_field"/>
+
+                        </list>
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <menuitem
+        id="etp_notice_menu"
+        name="ETP notice"
+        sequence="10"/>
+
+    <record id="action_etp_notice" model="ir.actions.act_window">
+        <field name="name">ETP Notices</field>
+        <field name="res_model">etp.notice</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_etp_notice_list"
+        name="Notices list"
+        parent="etp_notice_menu"
+        action="action_etp_notice"
+        sequence="1"/>
+
+    </data>
+</odoo>
